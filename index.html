@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivjayanti</title>
+
+<style>
+body{
+margin:0;
+text-align:center;
+background:linear-gradient(to bottom,orange,yellow);
+font-family:Arial;
+overflow:hidden;
+}
+
+/* Title typing */
+#title{
+margin-top:20px;
+font-size:28px;
+color:darkred;
+border-right:3px solid;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 3s steps(40,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+/* Image drop */
+.image{
+margin-top:20px;
+animation:drop 2s ease forwards;
+opacity:0;
+}
+
+.image img{
+width:80%;
+max-width:320px;
+}
+
+@keyframes drop{
+from{transform:translateY(-300px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+/* Petals */
+.petal{
+position:absolute;
+top:-50px;
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+
+/* Fireworks */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">🚩 शिवजयंतीच्या या पावन प्रसंगी सर्वांना हार्दिक शुभेच्छा! 🚩</h1>
+
+<div class="image">
+<img src="shivaji.jpg">
+</div>
+
+<!-- MUSIC AUTOPLAY -->
+<audio id="music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* Autoplay fix */
+const music=document.getElementById("music");
+music.play().catch(()=>{
+document.addEventListener("click",()=>music.play(),{once:true});
+});
+
+/* Petals */
+for(let i=0;i<25;i++){
+let p=document.createElement("div");
+p.innerHTML="🌸";
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(p);
+}
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.onresize=resize;
+
+let particles=[];
+
+function fire(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+
+for(let i=0;i<50;i++){
+particles.push({
+x:x,
+y:y,
+dx:(Math.random()-0.5)*5,
+dy:(Math.random()-0.5)*5,
+life:100
+});
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=p.dx;
+p.y+=p.dy;
+p.life--;
+
+ctx.fillStyle="red";
+ctx.fillRect(p.x,p.y,3,3);
+
+if(p.life<=0) particles.splice(i,1);
+});
+
+requestAnimationFrame(animate);
+}
+
+setInterval(fire,1000);
+animate();
+
+</script>
+
+</body>
+</html>
